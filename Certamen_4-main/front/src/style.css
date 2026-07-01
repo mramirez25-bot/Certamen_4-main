@@ -1,0 +1,335 @@
+/* ============================================================
+   Cartelera — Certamen 4
+   Paleta: cine clásico (terciopelo oscuro + dorado de marquesina)
+   ============================================================ */
+
+:root {
+  --bg: #15120f;
+  --surface: #1f1a16;
+  --surface-raised: #271f19;
+  --border: #3a2f26;
+
+  --gold: #d4a83c;
+  --gold-soft: #e8c873;
+  --red: #9c2b2b;
+  --red-soft: #c4453f;
+
+  --text: #f4ede0;
+  --text-muted: #a89884;
+
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(212, 168, 60, 0.06), transparent 40%),
+    radial-gradient(circle at 80% 10%, rgba(156, 43, 43, 0.08), transparent 40%);
+}
+
+.app { min-height: 100vh; }
+
+/* ---------- Header tipo marquesina ---------- */
+.header {
+  background: var(--surface);
+  border-bottom: 3px solid var(--gold);
+  position: relative;
+  padding-bottom: 6px;
+}
+
+.header::after {
+  content: '';
+  display: block;
+  height: 10px;
+  background-image: radial-gradient(circle, var(--gold-soft) 2.5px, transparent 2.6px);
+  background-size: 22px 10px;
+  background-position: center;
+  opacity: 0.55;
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 24px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.header-title {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  letter-spacing: 0.04em;
+  color: var(--gold-soft);
+  margin: 0;
+  line-height: 1;
+}
+
+.header-sub {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: var(--radius);
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+.btn:active { transform: scale(0.97); }
+
+.btn-primary { background: var(--gold); color: #1a1410; }
+.btn-primary:hover { filter: brightness(1.08); }
+
+.btn-secondary { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+.btn-secondary:hover { color: var(--text); border-color: var(--text-muted); }
+
+.btn-edit { background: var(--surface-raised); color: var(--gold-soft); border: 1px solid var(--border); }
+.btn-edit:hover { border-color: var(--gold); }
+
+.btn-delete { background: transparent; color: var(--red-soft); border: 1px solid var(--border); }
+.btn-delete:hover { border-color: var(--red-soft); }
+
+/* ---------- Layout principal ---------- */
+.main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 36px 24px 60px;
+}
+
+.alert {
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  margin-bottom: 20px;
+  font-size: 0.92rem;
+}
+.alert-error {
+  background: rgba(156, 43, 43, 0.15);
+  border: 1px solid var(--red);
+  color: #f3c9c9;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 60px 0;
+  color: var(--text-muted);
+}
+.spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid var(--border);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.empty {
+  text-align: center;
+  padding: 60px 0;
+  color: var(--text-muted);
+}
+.empty p { margin-bottom: 16px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+.count {
+  margin-top: 28px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* ---------- Card tipo entrada de cine (ticket stub) ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.card-img-wrapper {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  background: var(--surface-raised);
+  overflow: hidden;
+}
+.card-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.card-body {
+  padding: 14px 16px 6px;
+  position: relative;
+}
+
+/* Perforación estilo entrada de cine entre la imagen y el cuerpo */
+.card-body::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  border-top: 2px dashed var(--border);
+}
+
+.card-genre {
+  display: inline-block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold-soft);
+  background: rgba(212, 168, 60, 0.1);
+  border: 1px solid rgba(212, 168, 60, 0.3);
+  border-radius: 999px;
+  padding: 2px 9px;
+  margin-bottom: 8px;
+}
+
+.card-genre2 { display: none; }
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: 0.02em;
+  margin: 0 0 4px;
+  line-height: 1.1;
+}
+
+.card-year { color: var(--text-muted); font-size: 0.82rem; margin: 0 0 8px; }
+
+.card-stars { color: var(--gold); font-size: 0.95rem; letter-spacing: 1px; margin-bottom: 8px; }
+.card-stars .empty-star { color: var(--border); }
+
+.card-desc {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  margin: 0 0 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.tag {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px 7px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px 16px;
+}
+.card-actions .btn { flex: 1; font-size: 0.8rem; padding: 8px 10px; }
+
+/* ---------- Modal ---------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 8, 6, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 460px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.02em;
+  color: var(--gold-soft);
+  margin: 0;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.modal-close:hover { color: var(--text); }
+
+.modal-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field-label { font-size: 0.8rem; color: var(--text-muted); }
+.field-input,
+.field-textarea {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+}
+.field-input:focus,
+.field-textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+.field-textarea { resize: vertical; min-height: 70px; }
+.field-hint { font-size: 0.72rem; color: var(--text-muted); }
+
+.field-row { display: flex; gap: 12px; }
+.field-row .field { flex: 1; }
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+}
